@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080508">
+
+<title>Install Scarlet | Amaazbots</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-x: hidden;
+    color: white;
+
+    font-family: -apple-system, BlinkMacSystemFont,
+        "SF Pro Display", "Segoe UI", sans-serif;
+
+    background:
+        radial-gradient(ellipse at 15% 20%,
+            rgba(255, 25, 45, .24), transparent 45%),
+        radial-gradient(ellipse at 85% 85%,
+            rgba(175, 0, 25, .19), transparent 45%),
+        #080508;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .3;
+    animation: drift 9s ease-in-out infinite alternate;
+}
+
+.orb.one {
+    top: -100px;
+    left: -90px;
+    background: #ff1738;
+}
+
+.orb.two {
+    right: -90px;
+    bottom: -100px;
+    background: #b80020;
+    animation-delay: 2s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(55px, 45px);
+    }
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .16;
+
+    background-image: radial-gradient(
+        rgba(255, 110, 130, .45) .7px,
+        transparent .7px
+    );
+
+    background-size: 26px 26px;
+
+    mask-image: linear-gradient(
+        to bottom, transparent, black, transparent
+    );
+}
+
+.card {
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    padding: 38px 28px 27px;
+    text-align: center;
+    border-radius: 30px;
+
+    background: rgba(29, 13, 19, .78);
+    border: 1px solid rgba(255, 255, 255, .12);
+
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, .55),
+        0 0 65px rgba(255, 20, 40, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .09);
+
+    animation: appear .7s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    width: 116px;
+    height: 116px;
+    object-fit: contain;
+    border-radius: 27px;
+    margin-bottom: 20px;
+
+    filter: drop-shadow(
+        0 0 24px rgba(255, 30, 50, .4)
+    );
+
+    animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+h1 {
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    color: #b5a0aa;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.tag {
+    padding: 9px 12px;
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .09);
+
+    color: #e8d5db;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.certificate {
+    padding: 19px;
+    margin-bottom: 23px;
+    text-align: left;
+    border-radius: 19px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 30, 50, .12),
+        rgba(255, 60, 80, .04)
+    );
+
+    border: 1px solid rgba(255, 70, 95, .2);
+}
+
+.certificate-label {
+    font-size: 12px;
+    color: #b9a0a9;
+    margin-bottom: 10px;
+}
+
+.certificate-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.certificate-id {
+    margin-top: 9px;
+    font-size: 12px;
+    color: #ff8296;
+}
+
+.install-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 18px 20px;
+    border: none;
+    border-radius: 17px;
+
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+
+    background: linear-gradient(
+        135deg, #d90028, #ff354f
+    );
+
+    box-shadow:
+        0 12px 30px rgba(255, 20, 45, .28);
+
+    transition: transform .2s, box-shadow .2s;
+}
+
+.install-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 17px 38px rgba(255, 20, 45, .4);
+}
+
+.install-btn:active {
+    transform: scale(.98);
+}
+
+.install-btn:focus-visible {
+    outline: 3px solid #ff8296;
+    outline-offset: 5px;
+}
+
+.install-btn svg {
+    width: 21px;
+    height: 21px;
+}
+
+.status {
+    margin-top: 16px;
+    min-height: 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b5a0aa;
+}
+
+.footer {
+    margin-top: 25px;
+    padding-top: 19px;
+
+    border-top: 1px solid rgba(255, 255, 255, .08);
+
+    font-size: 11px;
+    color: #8b727c;
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 32px 21px 24px;
+        border-radius: 26px;
+    }
+
+    .logo {
+        width: 104px;
+        height: 104px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orb, .logo, .card {
+        animation: none;
+    }
+
+    .install-btn {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="grid-bg"></div>
+</div>
+
+<main class="card">
+
+    <img
+        src="scarlet-logo.png"
+        alt="Scarlet Logo"
+        class="logo"
+    >
+
+    <h1>Scarlet</h1>
+
+    <p class="subtitle">
+        Install Scarlet directly on your iPhone or iPad.
+        Tap the button below to begin.
+    </p>
+
+    <div class="tags">
+        <span class="tag">📱 iOS &amp; iPadOS</span>
+        <span class="tag">⚡ OTA Install</span>
+        <span class="tag">📦 App Installer</span>
+    </div>
+
+    <div class="certificate">
+
+        <div class="certificate-label">
+            🔐 Signing Certificate
+        </div>
+
+        <div class="certificate-name">
+            Hankooktire and Technology Co., Ltd.
+        </div>
+
+        <div class="certificate-id">
+            ID: NYKGEX3NH4
+        </div>
+
+    </div>
+
+    <a
+        class="install-btn"
+        id="installButton"
+        href="itms-services://?action=download-manifest&amp;url=https%3A%2F%2Fskibiditech.co%2Fmanifest.php%3Fbid%3Dcom.skibidi.ScarletPersonal%26certID%3DNYKGEX3NH4%26name%3DScarlet"
+    >
+        <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+        >
+            <path
+                d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+        </svg>
+
+        <span>Install Scarlet</span>
+    </a>
+
+    <p class="status" id="status" role="status">
+        Open this page in Safari or Brave on your iPhone or iPad.
+    </p>
+
+    <footer class="footer">
+        Powered by Amaazbots
+    </footer>
+
+</main>
+
+<script>
+document.getElementById("installButton")
+    .addEventListener("click", function() {
+        document.getElementById("status").textContent =
+            "Opening Scarlet installation...";
+    });
+</script>
+
+</body>
+</html>
